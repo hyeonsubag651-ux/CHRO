@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>???</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    background: #101010;
+    color: white;
+    font-family: sans-serif;
+    text-align: center;
+}
+
+.container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #202020;
+    border: 1px solid #555;
+    border-radius: 15px;
+}
+
+.ip {
+    color: #ff4242;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 20px 0 40px;
+    word-break: break-all;
+}
+
+button {
+    width: 100%;
+    padding: 25px;
+    border: none;
+    border-radius: 12px;
+    background: #e60000;
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.warning {
+    margin-top: 35px;
+    padding: 18px;
+    background: #351414;
+    border-radius: 10px;
+    color: #ff7777;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+.notice {
+    margin-top: 20px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* 입금 팝업 */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 350px;
+    background: #252525;
+    border-radius: 18px;
+    padding: 30px 22px;
+    animation: appear .3s ease;
+}
+
+.popup-box h2 {
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+.popup-box button {
+    margin-top: 20px;
+    font-size: 19px;
+    padding: 16px;
+}
+
+/* 금융 화면 */
+
+.wallet {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #f5f6fa;
+    color: #191f28;
+    text-align: left;
+    overflow-y: auto;
+}
+
+.wallet-header {
+    background: white;
+    padding: 23px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.demo-label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    font-weight: normal;
+    margin-top: 6px;
+}
+
+.wallet-content {
+    padding: 22px;
+}
+
+.balance-card {
+    background: white;
+    border-radius: 20px;
+    padding: 27px 23px;
+    margin-top: 12px;
+}
+
+.balance-title {
+    font-size: 14px;
+    color: #687080;
+}
+
+.balance {
+    font-size: 40px;
+    font-weight: bold;
+    margin-top: 18px;
+    letter-spacing: -1px;
+}
+
+.wallet-card {
+    background: white;
+    border-radius: 20px;
+    margin-top: 15px;
+    padding: 23px;
+}
+
+.wallet-card h3 {
+    font-size: 17px;
+    margin-top: 0;
+}
+
+.wallet-card p {
+    color: #89909c;
+    font-size: 14px;
+}
+
+.wallet-footer {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+}
+
+/* 해커 메시지 */
+
+.hacker-message {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(0,0,0,.96);
+    color: white;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.hacker-text {
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 메인 화면 -->
+
+<div class="container" id="main">
+
+    <h1>? 6 ? 6 ? 6 ?</h1>
+
+    <p>당신의 접속 IP</p>
+
+    <div class="ip" id="ip">
+        IP 확인 중...
+    </div>
+
+    <button onclick="deposit()">
+        💰 입금하기
+    </button>
+
+    <div class="warning">
+        저 가난해서 해킹하고 벌어먹음.<br>
+        님 IP 땄으니까 버튼 눌러서 입금하셈.<br>
+        안 그러면 님 기기한테 패킷 오지게 보내서
+        발열 심하게 해서 폭발시켜 버릴 거임
+    </div>
+
+    <div class="notice">
+         ※ 안 주면 디도스나 도스공격 함.<br>  
+    ※ 빨리주셈
+    </div>
+
+</div>
+
+<!-- 입금 팝업 -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-box">
+
+        <h2>ㅋㅋ 꿀꺽~ 걱걱걱 맛있노ㅋ</h2>
+
+        <p>입금 처리 완료(?)</p>
+
+        <button onclick="showWallet()">
+            확인
+        </button>
+
+    </div>
+
+</div>
+
+<!-- 가상 금융 화면 -->
+
+<div class="wallet" id="wallet">
+
+    <div class="wallet-header">
+        내 금융
+
+        <span class="demo-label">
+            CHRONOS PAY
+        </span>
+    </div>
+
+    <div class="wallet-content">
+
+        <div class="balance-card">
+
+            <div class="balance-title">
+                내 잔액
+            </div>
+
+            <div class="balance">
+                0원
+            </div>
+
+            <p style="
+                color:#999;
+                font-size:12px;
+                margin-top:15px;
+            ">
+               보이스피싱 조심! 
+            </p>
+
+        </div>
+
+        <div class="wallet-card">
+
+            <h3>최근 거래</h3>
+
+            <p>
+                거래 내역이 없습니다.
+            </p>
+
+        </div>
+
+        <div class="wallet-card">
+
+            <h3>계좌 관리</h3>
+
+            <p>
+                등록된 계좌가 없습니다.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="wallet-footer">
+        CHRONOS PAY
+    </div>
+
+</div>
+
+<!-- 해커 메시지 -->
+
+<div class="hacker-message" id="hacker-message">
+
+    <div class="hacker-text">
+        어..? 엄..... 으으음... 저런.. 안타깝네..<br>
+        넌 해킹 안할게..<br>
+        불쌍한놈..
+    </div>
+
+</div>
+
+<script>
+
+// 공개 IP 조회 (표시 전용)
+fetch("https://api.ipify.org?format=json")
+.then(function(response) {
+    return response.json();
+})
+.then(function(data) {
+    document.getElementById("ip").textContent = data.ip;
+})
+.catch(function() {
+    document.getElementById("ip").textContent =
+        "IP 조회 실패";
+});
+
+// 입금 버튼
+function deposit() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+// 확인 버튼
+function showWallet() {
+
+    document.getElementById("popup").style.display = "none";
+
+    document.getElementById("main").style.display = "none";
+
+    document.getElementById("wallet").style.display = "block";
+
+    // 1.8초 후 해커 메시지
+    setTimeout(function() {
+
+        document.getElementById("hacker-message").style.display = "flex";
+
+    }, 1800);
+}
+
+</script>
+
+</body>
+</html>
